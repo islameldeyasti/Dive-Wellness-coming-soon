@@ -25,7 +25,7 @@ const HeroSection = () => {
         >
           <motion.h1
             variants={slideUp}
-            className="mb-2 text-5xl font-bold leading-[1.06] tracking-tight text-[#ffffff] drop-shadow-[0_2px_10px_rgba(0,0,0,0.18)] sm:text-6xl md:text-7xl md:leading-[1.05] lg:text-8xl lg:leading-[1.04] xl:text-[5.75rem] xl:leading-[1.02]"
+            className="mb-2 text-4xl font-bold leading-[1.05] tracking-tight text-[#ffffff] drop-shadow-[0_2px_8px_rgba(0,0,0,0.16)] sm:text-5xl md:text-7xl lg:text-[70px]"
           >
             Building the Global
             <br />
@@ -34,13 +34,13 @@ const HeroSection = () => {
             Growing from Southeast Asia.
           </motion.h1>
 
-          <motion.p variants={fadeIn} className="mt-3 max-w-lg text-base text-white/90 sm:mt-4 sm:max-w-2xl sm:text-lg md:max-w-3xl md:text-xl lg:text-2xl">
+          <motion.p variants={fadeIn} className="mt-3 max-w-lg text-base text-white/90 sm:mt-4 sm:max-w-2xl sm:text-lg md:max-w-2xl md:text-xl lg:text-xl">
             Integrated model: premium venue partnership, functional products, community engagement, and measurable social impact
           </motion.p>
 
           <motion.p
             variants={fadeIn}
-            className="mt-4 text-2xl font-semibold tracking-[0.1em] text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.14)] sm:mt-5 sm:text-3xl md:text-4xl lg:text-5xl"
+            className="mt-4 text-xl font-semibold tracking-[0.1em] text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.14)] sm:mt-5 sm:text-2xl md:text-3xl lg:text-4xl"
           >
             Coming Soon
           </motion.p>
