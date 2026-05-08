@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Check, Dumbbell, Flag, GraduationCap } from 'lucide-react'
 import Container from '../../components/Container'
 import { fadeIn, fadeScaleIn, staggerContainer } from '../../utils/animations'
+import { useContactModal } from '../../context/contactModalContext'
 
 const partners = [
   {
@@ -42,7 +43,7 @@ const partners = [
   },
 ]
 
-const PartnerCard = ({ title, subtitle, bullets, image, Icon }) => {
+const PartnerCard = ({ title, subtitle, bullets, image, Icon, onCta }) => {
   return (
     <motion.article
       variants={fadeScaleIn}
@@ -73,6 +74,7 @@ const PartnerCard = ({ title, subtitle, bullets, image, Icon }) => {
 
         <button
           type="button"
+          onClick={onCta}
           className="mx-auto mt-7 w-fit whitespace-nowrap rounded-full border border-[#16a2b0] bg-white px-6 py-2.5 text-sm font-semibold text-[#16a2b0] transition duration-300 hover:bg-[#16a2b0] hover:text-white sm:px-8 sm:text-base"
         >
           Read More
@@ -83,6 +85,8 @@ const PartnerCard = ({ title, subtitle, bullets, image, Icon }) => {
 }
 
 const PartnershipSection = () => {
+  const { openContactModal } = useContactModal()
+
   return (
     <section id="partnership" className="relative overflow-hidden py-8 md:py-12 lg:py-16">
       <div
@@ -106,19 +110,21 @@ const PartnershipSection = () => {
 
           <motion.div className="grid grid-cols-1 gap-8 md:gap-7 lg:grid-cols-3 lg:gap-8" variants={staggerContainer}>
             {partners.map((partner) => (
-              <PartnerCard key={partner.title} {...partner} />
+              <PartnerCard key={partner.title} {...partner} onCta={() => openContactModal('Partner With Us')} />
             ))}
           </motion.div>
 
           <motion.div className="flex flex-col items-center gap-3" variants={fadeIn}>
             <button
               type="button"
+              onClick={() => openContactModal('Download Partnership Brochure')}
               className="rounded-full whitespace-nowrap bg-[#67c7c0] px-6 py-2.5 text-base font-semibold text-white shadow-[0_8px_20px_rgba(63,191,181,0.45)] transition duration-300 hover:bg-[#53b7b0] sm:px-8 sm:text-xl md:px-10 md:py-3 md:text-2xl"
             >
               Download Partnership Brochure
             </button>
             <button
               type="button"
+              onClick={() => openContactModal('View Global Presence')}
               className="text-base text-dark/70 transition duration-300 hover:text-dark sm:text-lg md:text-xl"
             >
               View Global Presence ↗

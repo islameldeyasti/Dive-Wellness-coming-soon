@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react'
 import { Handshake, Leaf, ShoppingCart, TrendingUp } from 'lucide-react'
+
+const SLIDE_INTERVAL_MS = 3800
 
 const brand = {
   ribbon: 'bg-[#16a2b0]',
@@ -14,7 +17,7 @@ const modelCards = [
     title: 'B2B Venue Partnerships',
     description:
       'Strategic partnerships with premium venues that expand reach, strengthen brand trust, and create repeat high-value demand.',
-    image: '/b2b.jpeg',
+    images: ['/B2B Venue Partnership_1.jpg', '/B2B Venue Partnership_2.jpg'],
     number: '01',
   },
   {
@@ -22,7 +25,7 @@ const modelCards = [
     title: 'B2C Direct Sales',
     description:
       'Direct-to-consumer channels across wellness touchpoints that improve margins, build loyalty, and accelerate product adoption.',
-    image: '/direct.jpeg',
+    images: ['/B2C Direct Sales_1.jpg', '/B2C Direct Sales_2.jpg', '/B2C Direct Sales_3.jpg'],
     number: '02',
   },
   {
@@ -30,7 +33,7 @@ const modelCards = [
     title: 'Impact & Sustainability',
     description:
       'A measurable impact layer where revenue growth supports farmer empowerment, local sourcing, and long-term community wellbeing.',
-    image: '/imact.jpeg',
+    images: ['/impact_sustainability_1.jpeg', '/impact_sustainability_2.jpeg'],
     number: '03',
   },
   {
@@ -38,10 +41,63 @@ const modelCards = [
     title: 'Growth Pathway',
     description:
       'A phased expansion model combining partnerships, product innovation, and ecosystem flywheel effects for scalable regional growth.',
-    image: '/groth.jpeg',
+    images: ['/Growth_Pathway_1.jpg', '/Growth_Pathway_2.jpg'],
     number: '04',
   },
 ]
+
+const CardImageSlider = ({ images, startIndex = 0 }) => {
+  const n = images.length
+  const extended = n > 1 ? [...images, images[0]] : images
+  const slideCount = extended.length
+  const [active, setActive] = useState(startIndex % n)
+  const [instant, setInstant] = useState(false)
+
+  const slideShiftPct = (100 * active) / slideCount
+
+  useEffect(() => {
+    if (n <= 1) return undefined
+    const id = window.setInterval(() => {
+      setActive((prev) => (prev < n ? prev + 1 : prev))
+    }, SLIDE_INTERVAL_MS)
+    return () => window.clearInterval(id)
+  }, [n])
+
+  const handleTransitionEnd = () => {
+    if (active !== n) return
+    setInstant(true)
+    setActive(0)
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => setInstant(false))
+    })
+  }
+
+  return (
+    <div className="relative h-full w-full overflow-hidden">
+      <div
+        className={`flex h-full will-change-transform ${instant ? '' : 'transition-transform duration-700 ease-out'}`}
+        style={{
+          width: `${slideCount * 100}%`,
+          transform: `translateX(-${slideShiftPct}%)`,
+        }}
+        onTransitionEnd={handleTransitionEnd}
+      >
+        {extended.map((src, i) => (
+          <div key={`slide-${i}-${src}`} className="relative h-full shrink-0 overflow-hidden" style={{ width: `${100 / slideCount}%` }}>
+            <img
+              src={src}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              loading={i === 0 ? 'lazy' : 'eager'}
+              draggable={false}
+              aria-hidden="true"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 const BusinessModelSection = () => {
   return (
@@ -54,19 +110,16 @@ const BusinessModelSection = () => {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-7 sm:gap-8 md:grid-cols-2 lg:gap-10">
-          {modelCards.map((card) => (
+          {modelCards.map((card, cardIndex) => (
             <article
               key={card.title}
               className="group relative overflow-hidden rounded-2xl bg-white shadow-[0_12px_40px_rgba(22,162,176,0.14)] ring-1 ring-[#16a2b0]/15 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(22,162,176,0.22)]"
             >
               <div className="relative h-[132px] w-full overflow-hidden sm:h-[148px] md:h-[156px]">
-                <img
-                  src={card.image}
-                  alt=""
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                  loading="lazy"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" aria-hidden="true" />
+                <div className="absolute inset-0 transition duration-500 ease-out will-change-transform group-hover:scale-[1.03]">
+                  <CardImageSlider images={card.images} startIndex={cardIndex % card.images.length} />
+                </div>
+                <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/20 to-transparent" aria-hidden="true" />
 
                 <div className="absolute left-0 top-4 z-20 sm:top-5">
                   <div className="relative">

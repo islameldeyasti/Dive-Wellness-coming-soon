@@ -1,8 +1,11 @@
 import { motion } from 'framer-motion'
 import Container from '../../components/Container'
 import { fadeIn, slideUp, staggerContainer } from '../../utils/animations'
+import { useContactModal } from '../../context/contactModalContext'
 
 const HeroSection = () => {
+  const { openContactModal } = useContactModal()
+
   return (
     <section id="home" className="section-shell relative flex min-h-[86vh] items-center overflow-hidden bg-cover bg-center md:h-[92vh]">
       <div
@@ -17,7 +20,7 @@ const HeroSection = () => {
 
       <Container>
         <motion.div
-          className="relative z-20 mx-auto flex h-full w-full max-w-5xl flex-col items-center justify-center gap-4 px-4 text-center antialiased sm:px-6 lg:ml-[-12px] lg:items-start lg:text-left xl:max-w-6xl"
+          className="relative z-20 mx-auto flex h-full w-full max-w-4xl flex-col items-center justify-center gap-4 px-4 text-center antialiased sm:px-6 lg:ml-[-12px] lg:items-start lg:text-left"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -25,7 +28,7 @@ const HeroSection = () => {
         >
           <motion.h1
             variants={slideUp}
-            className="mb-2 text-4xl font-bold leading-[1.05] tracking-tight text-[#ffffff] drop-shadow-[0_2px_8px_rgba(0,0,0,0.16)] sm:text-5xl md:text-7xl lg:text-[70px]"
+            className="mb-2 text-3xl font-bold leading-[1.05] tracking-tight text-[#ffffff] drop-shadow-[0_2px_8px_rgba(0,0,0,0.16)] sm:text-4xl md:text-6xl lg:text-[65px]"
           >
             Building the Global
             <br />
@@ -34,16 +37,8 @@ const HeroSection = () => {
             Growing from Southeast Asia.
           </motion.h1>
 
-          <motion.p variants={fadeIn} className="mt-3 max-w-lg text-base text-white/90 sm:mt-4 sm:max-w-2xl sm:text-lg md:max-w-2xl md:text-xl lg:text-xl">
-            Integrated model: premium venue partnership, functional products, community engagement, and measurable social impact
-          </motion.p>
-
-          <motion.p
-            variants={fadeIn}
-            className="mt-4 text-xl font-semibold tracking-[0.1em] text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.14)] sm:mt-5 sm:text-2xl md:text-3xl lg:text-4xl"
-          >
-            Coming Soon
-          </motion.p>
+          <motion.p variants={fadeIn} className="mt-2 max-w-md text-sm text-white/85 sm:max-w-xl sm:text-base md:max-w-2xl md:text-xl">
+          Integrated model: premium venue partnership, functional products, community engagement, and measurable social impact          </motion.p>
 
           <motion.div
             variants={{
@@ -52,7 +47,24 @@ const HeroSection = () => {
             }}
             className="relative z-10 mt-6 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-4"
           >
-       
+            <motion.a
+              href="#impact-hub"
+              className="flex h-11 w-full max-w-[220px] items-center justify-center whitespace-nowrap rounded-full bg-[#23a8b2] px-6 py-2 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:scale-105 hover:bg-[#1f97a0] md:h-12 md:w-auto md:px-8 md:py-3 md:text-base"
+              variants={fadeIn}
+            >
+             Partner With Dive
+            </motion.a>
+            <motion.a
+              href="#"
+              onClick={(event) => {
+                event.preventDefault()
+                openContactModal('View Our Impact')
+              }}
+              className="flex h-11 w-full max-w-[220px] items-center justify-center whitespace-nowrap rounded-full border border-white/90 bg-transparent px-6 py-2 text-sm font-medium text-white transition-all duration-300 hover:border-[#23a8b2] hover:bg-[#23a8b2] md:h-12 md:w-auto md:px-8 md:py-3 md:text-base"
+              variants={fadeIn}
+            >
+           View Our Impact
+            </motion.a>
           </motion.div>
         </motion.div>
       </Container>

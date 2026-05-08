@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import Container from '../../components/Container'
 import { fadeIn, staggerContainer } from '../../utils/animations'
+import { useContactModal } from '../../context/contactModalContext'
 
 const products = [
   {
@@ -23,7 +24,7 @@ const products = [
   },
 ]
 
-const ProductCard = ({ title, subtitle, description, bullets, image, buttonLabel }) => {
+const ProductCard = ({ title, subtitle, description, bullets, image, buttonLabel, onCta }) => {
   return (
     <motion.article
       variants={fadeIn}
@@ -48,6 +49,7 @@ const ProductCard = ({ title, subtitle, description, bullets, image, buttonLabel
 
         <button
           type="button"
+          onClick={onCta}
           className="mt-auto w-fit whitespace-nowrap rounded-full bg-[#3FBFB5] px-4 py-2 text-base font-semibold text-white transition duration-300 hover:bg-[#35a79f] sm:px-5 sm:text-lg"
         >
           {buttonLabel}
@@ -58,6 +60,8 @@ const ProductCard = ({ title, subtitle, description, bullets, image, buttonLabel
 }
 
 const ProductsSection = () => {
+  const { openContactModal } = useContactModal()
+
   return (
     <section id="products" className="relative overflow-hidden py-8 md:py-12 lg:py-16">
       <div className="absolute inset-0 bg-[url('/bg2.webp')] bg-cover bg-center bg-no-repeat" aria-hidden="true" />
@@ -81,19 +85,21 @@ const ProductsSection = () => {
 
           <motion.div className="grid grid-cols-1 gap-6 lg:grid-cols-2" variants={staggerContainer}>
             {products.map((product) => (
-              <ProductCard key={product.title} {...product} />
+              <ProductCard key={product.title} {...product} onCta={() => openContactModal('Explore Products')} />
             ))}
           </motion.div>
 
           <motion.div className="flex flex-col items-center gap-3" variants={fadeIn}>
             <button
               type="button"
+              onClick={() => openContactModal('Explore the Collection')}
               className="rounded-full whitespace-nowrap bg-[#5f8f99] px-6 py-2.5 text-base font-semibold text-white transition duration-300 hover:bg-[#4f7f88] sm:px-8 sm:py-3 sm:text-xl"
             >
               Explore the Collection
             </button>
             <button
               type="button"
+              onClick={() => openContactModal('Find Your Routine')}
               className="rounded-full border border-dark/30 bg-white/60 px-6 py-2 text-sm font-medium text-dark/70 backdrop-blur-sm transition duration-300 hover:bg-white"
             >
               Find Your Routine

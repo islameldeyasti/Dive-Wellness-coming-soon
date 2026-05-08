@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Container from '../../components/Container'
 import { fadeIn, slideUp } from '../../utils/animations'
+import { useContactModal } from '../../context/contactModalContext'
 
 const inputBaseClassName =
   'w-full rounded-xl border border-dark/20 bg-white/60 px-4 py-3 text-base text-dark/90 outline-none backdrop-blur-sm transition duration-300 ease-out placeholder:text-dark/60 focus:border-[#67c7c0] focus:ring-2 focus:ring-[#67c7c0]/30 md:text-lg'
@@ -16,6 +17,7 @@ const InputField = ({ id, type = 'text', placeholder }) => {
 
 const CTASection = () => {
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const { openContactModal } = useContactModal()
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -52,12 +54,14 @@ const CTASection = () => {
             <div className="mt-2 flex max-w-md flex-col gap-4">
               <button
                 type="button"
+                onClick={() => openContactModal('Apply for Partnership')}
                 className="rounded-full border border-[#9ed6d2] bg-[#67c7c0] px-6 py-2.5 text-base font-medium whitespace-nowrap text-white shadow-[0_8px_20px_rgba(103,199,192,0.45)] transition duration-300 hover:bg-[#53b7b0] sm:px-8 sm:py-3 sm:text-xl md:text-2xl"
               >
                 Apply for Partnership
               </button>
               <button
                 type="button"
+                onClick={() => openContactModal('Access Wholesale Portal')}
                 className="rounded-full border border-[#8dbfbc] bg-white/35 px-6 py-2.5 text-base font-medium whitespace-nowrap text-[#5f8f99] backdrop-blur-sm transition duration-300 hover:bg-white/50 sm:px-8 sm:py-3 sm:text-xl md:text-2xl"
               >
                 Access Wholesale Portal

@@ -1,7 +1,11 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
+import ImpactHub from './pages/ImpactHub'
 import Layout from './layouts/Layout'
+import MissionPage from './pages/MissionPage'
+import OurPartnership from './pages/OurPartnership'
+import OurProducts from './pages/OurProducts'
 
 function App() {
   const location = useLocation()
@@ -20,6 +24,10 @@ function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/mission" element={<MissionPage />} />
+        <Route path="/products" element={<OurProducts />} />
+        <Route path="/partnership" element={<OurPartnership />} />
+        <Route path="/impact-hub" element={<ImpactHub />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
